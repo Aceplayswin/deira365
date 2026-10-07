@@ -20,7 +20,7 @@ import {
   Spade,
   Tv,
   HeartHandshake,
-  Settings,
+  KeyRound,
   Search,
   Download,
   Wallet,
@@ -29,7 +29,7 @@ import {
   User,
 } from 'lucide-react';
 import { useBranding } from '@/hooks/useBranding';
-import { useDemoLogin } from '@/hooks/useDemoLogin';
+import { DEMO_ACCOUNT_ENABLED, useDemoLogin } from '@/hooks/useDemoLogin';
 import { NAV_GAME_LINKS } from '@/lib/gameRoutes';
 import { ThemeToggleButton } from '@/components/ThemeToggle';
 import { UserAuthActions } from '@/components/UserAuthActions';
@@ -122,11 +122,12 @@ export function Header() {
     ...MOBILE_TABS_BASE,
     { label: 'Account', href: token ? '/profile' : '/login', icon: User },
   ];
-  // Show the player's real balance, NOT `available`. A pending withdrawal only
-  // holds funds — nothing is debited until an admin approves it — so netting the
-  // hold off here made the pill read ₹0.00 and look like the money was already
-  // taken. The hold is called out in the tooltip and on the wallet page instead.
-  const balance = wallet?.main ?? wallet?.real ?? 0;
+  // Show the player's real + bonus balance, NOT `available`. A pending
+  // withdrawal only holds funds — nothing is debited until an admin approves
+  // it — so netting the hold off here made the pill read too low and look
+  // like the money was already taken. The hold is called out in the tooltip
+  // and on the wallet page instead.
+  const balance = wallet?.total ?? 0;
   const heldForWithdrawal = wallet?.pendingWithdrawal ?? wallet?.locked ?? 0;
   return (
     <>
@@ -167,7 +168,7 @@ export function Header() {
         </nav>
 
         <div className="shrink-0 space-y-1 border-t border-hairline/[0.06] px-2 py-3">
-          <RailItem item={{ label: 'Settings', href: token ? '/settings' : '/login', icon: Settings }} />
+          <RailItem item={{ label: 'Change Password', href: token ? '/change-password' : '/login', icon: KeyRound }} />
         </div>
       </aside>
 
@@ -232,7 +233,7 @@ export function Header() {
             <span className="hidden sm:inline">Get the app</span>
           </button>
 
-          {!token && (
+          {DEMO_ACCOUNT_ENABLED && !token && (
             <button
               type="button"
               onClick={tryDemo}

@@ -102,3 +102,4 @@ desktop.ini
 *.swo
 *~
 .claude/settings.local.json
+*.ppk

@@ -38,14 +38,9 @@ export function useUnifiedLogin({ swal = {} } = {}) {
         body: JSON.stringify({ phone: identifier, password }),
       });
       setAuth({ token: result.token, userId: result.userId, isDemo: false });
-      await Swal.fire({
-        title: 'Welcome back!',
-        text: 'You have successfully logged in.',
-        icon: 'success',
-        timer: 1200,
-        showConfirmButton: false,
-        ...swalOpts,
-      });
+      // Straight to the lobby. A success popup on every sign-in told the player
+      // nothing they could not see for themselves and delayed the page they
+      // actually asked for; failures below still surface as a dialog.
       router.push('/');
     } catch (err) {
       Swal.fire({

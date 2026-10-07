@@ -46,9 +46,9 @@ export function Theme3TopNav() {
   const token = useAuthStore((s) => s.token);
   const wallet = useAuthStore((s) => s.wallet);
   const isHydrated = useAuthStore((s) => s.isHydrated);
-  // Real balance, not `available` — a pending withdrawal only holds funds, it
-  // does not debit them, so netting the hold off made this read ₹0.00.
-  const balance = wallet?.main ?? wallet?.real ?? 0;
+  // Real + bonus, not `available` — a pending withdrawal only holds funds, it
+  // does not debit them, so netting the hold off made this read too low.
+  const balance = wallet?.total ?? 0;
 
   const isActive = (href) => (href === '/' ? pathname === '/' : pathname?.startsWith(href));
 

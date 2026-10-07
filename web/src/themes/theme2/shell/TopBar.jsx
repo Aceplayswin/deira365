@@ -14,9 +14,9 @@ export function Theme2TopBar({ onMenu }) {
   const token = useAuthStore((s) => s.token);
   const wallet = useAuthStore((s) => s.wallet);
   const isHydrated = useAuthStore((s) => s.isHydrated);
-  // Real balance, not `available` — a pending withdrawal only holds funds, it
-  // does not debit them, so netting the hold off made this read ₹0.00.
-  const balance = wallet?.main ?? wallet?.real ?? 0;
+  // Real + bonus, not `available` — a pending withdrawal only holds funds, it
+  // does not debit them, so netting the hold off made this read too low.
+  const balance = wallet?.total ?? 0;
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-white/5 bg-[#0d1420]/90 px-4 backdrop-blur-xl">

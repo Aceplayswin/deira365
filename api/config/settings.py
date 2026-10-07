@@ -93,7 +93,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # record of every launch, settlement (bet/win/loss/balance) and failure to
 # logs/games.log; everything WARNING+ (interruptions, rejected callbacks,
 # decrypt/internal errors) is mirrored to logs/games_error.log so problems are
-# easy to find and diagnose. Files rotate so they never grow unbounded.
+# easy to find and diagnose. Its 'games.raw' child writes everything the
+# aggregator sends — callback bodies verbatim plus their decrypted payloads,
+# launch responses — to logs/raw_games.log. Files rotate so they never grow
+# unbounded.
 # --------------------------------------------------------------------------- #
 LOG_DIR = BASE_DIR / 'logs'
 LOG_DIR.mkdir(exist_ok=True)
@@ -106,7 +109,7 @@ LOGGING = {
     },
     'handlers': {
         'games_file': {
-            'class': 'logging.handlers.RotatingFileHandler',
+            'class': 'core.logging_handlers.WatchedRotatingFileHandler',
             'filename': str(LOG_DIR / 'games.log'),
             'maxBytes': 10 * 1024 * 1024,
             'backupCount': 10,
@@ -115,7 +118,7 @@ LOGGING = {
             'encoding': 'utf-8',
         },
         'games_error_file': {
-            'class': 'logging.handlers.RotatingFileHandler',
+            'class': 'core.logging_handlers.WatchedRotatingFileHandler',
             'filename': str(LOG_DIR / 'games_error.log'),
             'maxBytes': 5 * 1024 * 1024,
             'backupCount': 10,
@@ -123,10 +126,45 @@ LOGGING = {
             'level': 'WARNING',
             'encoding': 'utf-8',
         },
+        # Raw aggregator traffic. Every callback lands here twice (body and
+        # decrypted payload), so it gets bigger files than games.log.
+        'games_raw_file': {
+            'class': 'core.logging_handlers.WatchedRotatingFileHandler',
+            'filename': str(LOG_DIR / 'raw_games.log'),
+            'maxBytes': 50 * 1024 * 1024,
+            'backupCount': 10,
+            'formatter': 'game',
+            'level': 'INFO',
+            'encoding': 'utf-8',
+        },
+        # Affiliate program: attribution decisions, commission runs and signed
+        # partner requests. Separate from games.log because these are money
+        # decisions about third parties and get read during payout disputes.
+        'affiliate_file': {
+            'class': 'core.logging_handlers.WatchedRotatingFileHandler',
+            'filename': str(LOG_DIR / 'affiliate.log'),
+            'maxBytes': 10 * 1024 * 1024,
+            'backupCount': 10,
+            'formatter': 'game',
+            'level': 'INFO',
+            'encoding': 'utf-8',
+        },
     },
     'loggers': {
         'games': {
             'handlers': ['games_file', 'games_error_file'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        # Kept out of games.log: without propagate=False every raw payload
+        # would be copied there too.
+        'games.raw': {
+            'handlers': ['games_raw_file'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'affiliate': {
+            'handlers': ['affiliate_file'],
             'level': 'INFO',
             'propagate': False,
         },
@@ -204,8 +242,20 @@ GAME_MIN_LAUNCH_BALANCE = os.getenv('GAME_MIN_LAUNCH_BALANCE', '100')
 GAME_MOCK_LAUNCH = os.getenv('GAME_MOCK_LAUNCH', '').lower() in ('1', 'true', 'yes')
 # Launch endpoint path on the aggregator (default matches legacy /game/v1).
 GAME_LAUNCH_PATH = _normalize_launch_path(os.getenv('GAME_LAUNCH_PATH', '/game/v1'))
-# Minimum win that qualifies for the public "recent big wins" feed.
-GAME_BIG_WIN_THRESHOLD = os.getenv('GAME_BIG_WIN_THRESHOLD', '1000')
+# Minimum win that qualifies for the public "recent big wins" feed. Kept low so
+# the feed reflects real settled play on a young catalog — at 1000 the panel sat
+# empty because no round had yet won that much. Raise it via env once volume
+# justifies a higher bar.
+GAME_BIG_WIN_THRESHOLD = os.getenv('GAME_BIG_WIN_THRESHOLD', '1')
 # How long a stake may sit unresolved before the sweep force-settles it, so a
 # provider that never reports a result cannot pin a bet on "Pending" forever.
 GAME_PENDING_STAKE_MAX_HOURS = os.getenv('GAME_PENDING_STAKE_MAX_HOURS', '72')
+
+# Public base URLs of this deployment's own surfaces. The affiliate program
+# needs both: it builds tracking links against the API (which owns /r/<code>)
+# and redirects the resulting click to the player site.
+API_URL = os.getenv('API_URL', '').rstrip('/') or f'http://localhost:{API_PORT}'
+WEB_URL = os.getenv('WEB_URL', '').rstrip('/') or 'http://localhost:3000'
+# The partner portal. Needed server-side because sub-affiliate invite links are
+# built by the API and point at that portal's apply form.
+AFFILIATE_URL = os.getenv('AFFILIATE_URL', '').rstrip('/') or 'http://localhost:3003'

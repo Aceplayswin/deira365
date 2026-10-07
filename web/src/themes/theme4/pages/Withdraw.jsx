@@ -68,7 +68,6 @@ export default function Theme4Withdraw() {
       <T4Card className="mt-4 p-4 text-sm">
         <h3 className="font-black text-[#13272b]">Verification Checklist</h3>
         <ul className="mt-2 space-y-1 text-[#5d7378]">
-          <li className="text-[#1c8a52]">✓ KYC Verified</li>
           <li className="text-[#1c8a52]">✓ Bank Account Verified</li>
           <li>⚠ Wagering Requirements (if bonus used)</li>
         </ul>

@@ -14,13 +14,10 @@ import Deposit from './pages/Deposit';
 import Withdraw from './pages/Withdraw';
 import Wallet from './pages/Wallet';
 import Profile from './pages/Profile';
-import Settings from './pages/settings';
 import BetHistory from './pages/BetHistory';
 import Promotions from './pages/Promotions';
 import Bonus from './pages/Bonus';
 import AppDownload from './pages/AppDownload';
-import Refer from './pages/Refer';
-import Rules from './pages/Rules';
 import Onboarding from './pages/Onboarding';
 import Games from './pages/Games';
 import Play from './pages/Play';
@@ -37,13 +34,10 @@ export default {
     withdraw: Withdraw,
     wallet: Wallet,
     profile: Profile,
-    settings: Settings,
     betHistory: BetHistory,
     promotions: Promotions,
     bonus: Bonus,
     appDownload: AppDownload,
-    refer: Refer,
-    rules: Rules,
     onboarding: Onboarding,
     games: Games,
     play: Play,

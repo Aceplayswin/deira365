@@ -68,7 +68,6 @@ export default function Theme3Withdraw() {
       <T3Card className="mt-4 p-4 text-sm">
         <h3 className="font-black text-[#1b1726]">Verification Checklist</h3>
         <ul className="mt-2 space-y-1 text-[#6b6579]">
-          <li className="text-[#1c8a52]">✓ KYC Verified</li>
           <li className="text-[#1c8a52]">✓ Bank Account Verified</li>
           <li>⚠ Wagering Requirements (if bonus used)</li>
         </ul>

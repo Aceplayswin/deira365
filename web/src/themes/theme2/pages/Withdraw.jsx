@@ -51,7 +51,6 @@ export default function Theme2Withdraw() {
       <T2Card className="mt-4 p-4 text-sm">
         <h3 className="font-bold text-white">Verification Checklist</h3>
         <ul className="mt-2 space-y-1 text-slate-400">
-          <li className="text-emerald-400">✓ KYC Verified</li>
           <li className="text-emerald-400">✓ Bank Account Verified</li>
           <li>⚠ Wagering Requirements (if bonus used)</li>
         </ul>
