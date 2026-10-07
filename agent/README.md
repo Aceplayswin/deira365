@@ -1,7 +1,7 @@
 # Dollara Agent Panel — Developer Documentation
 
 **Stack:** Next.js 14 (App Router) · JavaScript · Tailwind CSS · Lucide React · SweetAlert2
-**Port:** `3004`
+**Port:** `3013`
 
 ---
 
@@ -17,10 +17,10 @@ portals:
 
 | Portal | Path | Port | Who uses it |
 |---|---|---|---|
-| Player web | `dollara/web` | 3000 | Players |
-| Staff admin | `dollara/admin` | 3002 | Internal staff |
-| Affiliate | `dollara/affiliate` | 3003 | External marketing partners |
-| **Agent** | `dollara/agent` | **3004** | Downline operators |
+| Player web | `dollara/web` | 3010 | Players |
+| Staff admin | `dollara/admin` | 3011 | Internal staff |
+| Affiliate | `dollara/affiliate` | 3012 | External marketing partners |
+| **Agent** | `dollara/agent` | **3013** | Downline operators |
 
 ---
 
@@ -29,7 +29,7 @@ portals:
 ```bash
 cd dollara/agent
 npm install
-npm run dev          # http://localhost:3004
+npm run dev          # http://localhost:3013
 ```
 
 `.env` needs one variable:

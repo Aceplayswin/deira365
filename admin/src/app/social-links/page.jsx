@@ -16,7 +16,7 @@ import {
   useAdminData,
 } from '@/components/admin/AdminShell';
 
-const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3000';
+const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3010';
 
 const FIELDS = [
   {

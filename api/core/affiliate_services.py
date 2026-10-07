@@ -334,11 +334,11 @@ def api_base_url() -> str:
 
 
 def web_base_url() -> str:
-    return (django_settings.WEB_URL or 'http://localhost:3000').rstrip('/')
+    return (django_settings.WEB_URL or 'http://localhost:3010').rstrip('/')
 
 
 def affiliate_portal_url() -> str:
-    return (django_settings.AFFILIATE_URL or 'http://localhost:3003').rstrip('/')
+    return (django_settings.AFFILIATE_URL or 'http://localhost:3012').rstrip('/')
 
 
 def tracking_url(code: str) -> str:

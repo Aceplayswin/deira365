@@ -1,7 +1,7 @@
 # Dollara Affiliate Portal — Developer Documentation
 
 **Stack:** Next.js 14 (App Router) · JavaScript · Tailwind CSS · Lucide React · SweetAlert2  
-**Port:** `3003`  
+**Port:** `3012`  
 **Branch:** `feat/affiliate-panel-frontend`
 
 ---
@@ -14,9 +14,9 @@ There are three portals in total:
 
 | Portal | Path | Port | Who uses it |
 |---|---|---|---|
-| Player web | `dollara/web` | 3000 | Players |
-| Staff admin | `dollara/admin` | 3002 | Internal staff |
-| **Affiliate** | `dollara/affiliate` | **3003** | External partners |
+| Player web | `dollara/web` | 3010 | Players |
+| Staff admin | `dollara/admin` | 3011 | Internal staff |
+| **Affiliate** | `dollara/affiliate` | **3012** | External partners |
 
 ---
 
@@ -25,7 +25,7 @@ There are three portals in total:
 ```bash
 cd shamb_01/dollara/affiliate
 npm install
-npm run dev          # starts on http://localhost:3003
+npm run dev          # starts on http://localhost:3012
 ```
 
 ---
@@ -34,7 +34,7 @@ npm run dev          # starts on http://localhost:3003
 
 ```
 dollara/affiliate/
-├── package.json               # deps + "dev": "next dev -p 3003"
+├── package.json               # deps + "dev": "next dev -p 3012"
 ├── tailwind.config.js         # brand color tokens (brand-400 to brand-600 = gold/amber)
 ├── public/
 │   ├── logo/image.png         # Dollara logo used in headers
@@ -282,4 +282,4 @@ If you'd like, I can expand each item into a short summary with affected files a
 2. **`tokens.js` pattern** — Never inline long Tailwind class strings directly in JSX. Always import from the nearest `tokens.js` to change styles in one place.
 3. **No API calls in Phase 1** — All submit handlers simulate with `setTimeout`. Do not connect to the backend until Phase 2.
 4. **Static assets** — Always place images in `/public/` at the root level, not `src/app/public/`. Reference them as `/logo/image.png` (no `/public/` prefix needed in `src` attributes).
-5. **Ports** — Never change the port from `3003`. Other apps use `3000` (web), `3001` (super_admin), and `3002` (admin).
+5. **Ports** — Never change the port from `3012`. Other apps use `3010` (web), `3001` (super_admin), `3011` (admin), and `3013` (agent).

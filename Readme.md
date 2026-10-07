@@ -33,8 +33,8 @@ transactions) in its own MySQL database.
 | Path | What it is | Dev port |
 |------|------------|----------|
 | [api/](api/) | Django 5 backend — REST + GraphQL + WebSocket | `5000` |
-| [web/](web/) | Player-facing Next.js 14 app (installable PWA) | `3000` |
-| [admin/](admin/) | Product-admin console (Next.js 14) | `3002` |
+| [web/](web/) | Player-facing Next.js 14 app (installable PWA) | `3010` |
+| [admin/](admin/) | Product-admin console (Next.js 14) | `3011` |
 
 ```
 Deira365/
@@ -174,7 +174,7 @@ in a browser for the [interactive status page](api/core/views.py#L61).
 cd web
 npm install
 cp .env.example .env
-npm run dev                   # http://localhost:3000
+npm run dev                   # http://localhost:3010
 ```
 
 ### 3. Admin console
@@ -183,7 +183,7 @@ npm run dev                   # http://localhost:3000
 cd admin
 npm install
 cp .env.example .env
-npm run dev                   # http://localhost:3002
+npm run dev                   # http://localhost:3011
 ```
 
 Default admin login after `init.sql`: **`superadmin` / `Admin@123`** — change it
@@ -426,7 +426,7 @@ worker and offline page ship in `web/public/`.
 
 ## Admin console
 
-A separate Next.js app on port 3002, authenticating against `/api/v1/admin/*`
+A separate Next.js app on port 3011, authenticating against `/api/v1/admin/*`
 with an `admin_token` stored in its own origin — it never shares a session with
 the player app. Sections:
 
@@ -498,9 +498,8 @@ These are real, currently-open problems in the tree:
    config pull — which carries the product api_key in a header — is open to
    interception on any non-local network.
 
-4. **`admin/.env` points `NEXT_PUBLIC_WEB_URL` at `http://localhost:3002`**,
-   which is the admin console's own port. The player app runs on `3000`, so
-   "View site" links currently loop back to the console.
+4. **`admin/.env` must keep `NEXT_PUBLIC_WEB_URL` on the player app (`http://localhost:3010`)**.
+   The admin console runs on `3011`. Pointing "View site" at the admin port sends those links back to the console.
 
 5. **Documented counts are stale.** `api/README.md` and `api/docs/GAMES.md` both
    say "263 games" and "7 providers"; `init.sql` now seeds 285 games and 9

@@ -5,7 +5,7 @@
 // come from the product API's keyless endpoints.
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000';
-export const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3000';
+export const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL ?? 'http://localhost:3010';
 
 // Branding for this product (authored in Super Admin, delivered to the product
 // API over the control plane and served here with no tenant argument).

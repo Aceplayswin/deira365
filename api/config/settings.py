@@ -230,7 +230,7 @@ GAME_PROVIDER = {
     # testing against a shared agency account it can be set to '/game/' (the
     # legacy registered path) and reverse-proxied/aliased to games_callback.
     'CALLBACK_PATH': os.getenv('GAME_CALLBACK_PATH', '/api/v1/games/callback'),
-    'HOME_URL': os.getenv('GAME_HOME_URL', 'http://localhost:3000'),
+    'HOME_URL': os.getenv('GAME_HOME_URL', 'http://localhost:3010'),
     'CURRENCY_CODE': os.getenv('GAME_CURRENCY_CODE', 'INR'),
     'DEFAULT_LANGUAGE': os.getenv('GAME_DEFAULT_LANGUAGE', 'en'),
     'HTTP_TIMEOUT': int(os.getenv('GAME_HTTP_TIMEOUT', '15')),
@@ -255,7 +255,7 @@ GAME_PENDING_STAKE_MAX_HOURS = os.getenv('GAME_PENDING_STAKE_MAX_HOURS', '72')
 # needs both: it builds tracking links against the API (which owns /r/<code>)
 # and redirects the resulting click to the player site.
 API_URL = os.getenv('API_URL', '').rstrip('/') or f'http://localhost:{API_PORT}'
-WEB_URL = os.getenv('WEB_URL', '').rstrip('/') or 'http://localhost:3000'
+WEB_URL = os.getenv('WEB_URL', '').rstrip('/') or 'http://localhost:3010'
 # The partner portal. Needed server-side because sub-affiliate invite links are
 # built by the API and point at that portal's apply form.
-AFFILIATE_URL = os.getenv('AFFILIATE_URL', '').rstrip('/') or 'http://localhost:3003'
+AFFILIATE_URL = os.getenv('AFFILIATE_URL', '').rstrip('/') or 'http://localhost:3012'
